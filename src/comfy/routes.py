@@ -16,7 +16,6 @@ from aiohttp import web
 import folder_paths
 from comfy.cli_args import args
 
-from .body import read_body
 from .access import build_local_route
 from ..jobs.run import run_batch
 from ..jobs.prepare import prepare_batch
@@ -26,7 +25,7 @@ from ..config.security import ROUTES
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ..state.parsing import Json
+    from ..state.results import Json
 
 # A character of a batch file's name that the name of its folder does not keep, which becomes a hyphen there.
 _UNSAFE_CHARACTER = re.compile(r'[^A-Za-z0-9._-]')
@@ -52,14 +51,18 @@ async def _start_batch(request: web.Request, *, worker: ThreadPoolExecutor) -> d
         The batch folder, relative to the output folder, and the number of jobs.
 
     Raises:
-        web.HTTPBadRequest: When the body does not hold exactly the four fields, with the name, the batch file and
-            the client ID as text.
+        web.HTTPBadRequest: When the body is not a JSON object of exactly the four fields, with the name, the batch
+            file and the client ID as text.
 
     """
-    document = await read_body(request)
-    name, batch, client_id = document.get('name'), document.get('batch'), document.get('clientId')
+    try:
+        document = cast('object', await request.json())
+    except ValueError:
+        raise web.HTTPBadRequest(text=BATCH_FIELDS) from None
+    fields = cast('dict[str, Json]', document) if isinstance(document, dict) else {}
+    name, batch, client_id = fields.get('name'), fields.get('batch'), fields.get('clientId')
     if (
-        document.keys() != _FIELDS
+        fields.keys() != _FIELDS
         or not isinstance(name, str)
         or not isinstance(batch, str)
         or not isinstance(client_id, str)
@@ -70,7 +73,7 @@ async def _start_batch(request: web.Request, *, worker: ThreadPoolExecutor) -> d
     folder = output_folder / 'batches' / f'{_UNSAFE_CHARACTER.sub("-", name.removesuffix(".json"))}-{started}'
     folder.mkdir(parents=True)
     (folder / 'batch.json').write_text(batch, encoding='utf-8')
-    (folder / 'prompt.json').write_text(json.dumps(document['prompt'], indent=2))
+    (folder / 'prompt.json').write_text(json.dumps(fields['prompt'], indent=2))
     server = PromptServer.instance
     url = f'http://127.0.0.1:{cast("int", server.port)}'
     send = cast('Callable[[str, dict[str, Json], str], None]', server.send_sync)

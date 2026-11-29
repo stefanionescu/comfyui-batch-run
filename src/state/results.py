@@ -1,12 +1,11 @@
-"""How one job of a batch ended, as results.json keeps it."""
+"""How one job of a batch ended, as results.json keeps it, and the type of the JSON values the pack reads."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
 from dataclasses import field, dataclass
 
-if TYPE_CHECKING:
-    from .parsing import Json
+# A JSON value, as the pack reads it from ComfyUI and a batch file, and writes it.
+type Json = bool | int | float | str | list[Json] | dict[str, Json] | None
 
 
 @dataclass

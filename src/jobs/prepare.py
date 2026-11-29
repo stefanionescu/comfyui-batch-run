@@ -24,7 +24,7 @@ from ..config.messages import (
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from ..state.parsing import Json
+    from ..state.results import Json
 
 # The keys that a batch file holds: its jobs, and whether it runs all or nothing.
 _BATCH_KEYS = frozenset({'jobs', 'allOrNothing'})

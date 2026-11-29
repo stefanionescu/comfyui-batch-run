@@ -9,7 +9,7 @@ from collections.abc import Callable, Awaitable
 from aiohttp import web
 
 from ..state.errors import BatchError
-from ..state.parsing import Json
+from ..state.results import Json
 from ..config.messages import LOCAL_CONNECTION_REQUIRED
 from ..config.security import (
     LOCAL_HOSTS,

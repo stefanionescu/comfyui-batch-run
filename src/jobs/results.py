@@ -8,7 +8,7 @@ from ..config.batch import LOGGED_FAILURE, LOGGED_WARNINGS, TRACEBACK_START
 from ..state.results import JobResult
 
 if TYPE_CHECKING:
-    from ..state.parsing import Json
+    from ..state.results import Json
 
 
 def _read_logged(results: list[JobResult], text: str) -> None:

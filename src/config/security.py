@@ -24,26 +24,13 @@ CROSS_SITE_FETCHES = ('cross-site', 'same-site')
 # The Batch button sends this header with every batch, which a plain form or link cannot.
 CHANGE_HEADER = 'X-Batch-Run-Comfy'
 
-# Every reply is JSON.
-JSON_MEDIA_TYPE = 'application/json'
-
 # Browsers neither cache a reply nor reinterpret its type.
 PRIVATE_HEADERS = {'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'}
-
-# The route reads a request of at most this size and depth, in chunks, within this time.
-JSON_LIMITS = {
-    'MAX_BYTES': 1_048_576,
-    'MAX_DEPTH': 16,
-    'CHUNK_BYTES': 1024,
-    'TIMEOUT_SECONDS': 5,
-}
 
 __all__ = [
     'CHANGE_HEADER',
     'CROSS_SITE_FETCHES',
     'DEFAULT_PORTS',
-    'JSON_LIMITS',
-    'JSON_MEDIA_TYPE',
     'LOCAL_HOSTS',
     'PRIVATE_HEADERS',
     'PROXY_HEADERS',

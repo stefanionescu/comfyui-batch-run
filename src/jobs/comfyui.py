@@ -12,7 +12,7 @@ from ..state.errors import BatchError
 from ..config.messages import NO_ANSWER, PORT_FILES
 
 if TYPE_CHECKING:
-    from ..state.parsing import Json
+    from ..state.results import Json
 
 
 def read_port() -> int:

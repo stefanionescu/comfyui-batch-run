@@ -71,12 +71,4 @@ Example:
 
 # The route answers a request that it refuses with these.
 BATCH_FIELDS = 'Send name, batch, prompt and clientId, with name, batch and clientId as text.'
-JSON_DEPTH = 'The request is nested too deeply.'
-JSON_DUPLICATE_KEY = 'The request repeats a field name.'
-JSON_MAPPING = 'Send a JSON object.'
-JSON_SIZE = 'The request is too large.'
-JSON_SYNTAX = 'The request is not valid JSON.'
-JSON_TYPE = 'Send the request as application/json.'
-JSON_VALUES = 'The request holds values JSON cannot carry.'
 LOCAL_CONNECTION_REQUIRED = 'A batch requires a local, same-origin ComfyUI connection.'
-REQUEST_TIMEOUT = 'The request took too long to arrive.'

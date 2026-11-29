@@ -22,8 +22,7 @@ if TYPE_CHECKING:
     from pathlib import Path
     from collections.abc import Callable, Sequence
 
-    from ..state.parsing import Json
-    from ..state.results import JobResult
+    from ..state.results import Json, JobResult
 
 
 def _list_reasons(result: JobResult) -> list[str]:
