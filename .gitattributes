@@ -1,0 +1,18 @@
+# >>> gspot managed >>>
+* text=auto eol=lf
+.gspot/** linguist-generated
+.gspot/hooks/** linguist-generated=false
+/.editorconfig linguist-generated
+/.markdownlint.jsonc linguist-generated
+/.prettierignore linguist-generated
+/eslint.config.mjs linguist-generated
+/prettier.config.mjs linguist-generated
+/pyrightconfig.json linguist-generated
+/ruff.toml linguist-generated
+# <<< gspot managed <<<
+
+* text=auto eol=lf
+*.png binary
+
+# esbuild writes this bundle from web/scripts: bun run build
+/web/extension.js linguist-generated

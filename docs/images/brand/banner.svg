@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="comfyui-batch-run: a ComfyUI extension that runs one workflow many times">
+<title>comfyui-batch-run: a ComfyUI extension that runs one workflow many times</title>
+<defs>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CF5C2"/><stop offset="0.5" stop-color="#2BC58A"/><stop offset="1" stop-color="#0F9D74"/></linearGradient>
+<mask id="cut"><rect width="200" height="200" fill="#fff"/><circle cx="166" cy="70" r="19" fill="#000"/></mask>
+<radialGradient id="glow" cx="1010" cy="130" r="330" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0F9D74" stop-opacity="0.34"/><stop offset="1" stop-color="#0F9D74" stop-opacity="0"/></radialGradient>
+<clipPath id="frame"><rect width="1200" height="260" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1200" height="260" fill="#080A12"/>
+<rect width="1200" height="260" fill="url(#glow)"/>
+<path d="M660 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.06"/>
+<path d="M660 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.06"/>
+<path d="M694 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.086"/>
+<path d="M694 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.086"/>
+<path d="M728 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.112"/>
+<path d="M728 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.112"/>
+<path d="M762 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.138"/>
+<path d="M762 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.138"/>
+<path d="M796 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.164"/>
+<path d="M796 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.164"/>
+<path d="M830 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.19"/>
+<path d="M830 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.19"/>
+<path d="M864 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.216"/>
+<path d="M864 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.216"/>
+<path d="M898 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.242"/>
+<path d="M898 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.242"/>
+<path d="M932 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.268"/>
+<path d="M932 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.268"/>
+<path d="M966 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.294"/>
+<path d="M966 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.294"/>
+<path d="M1000 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.32"/>
+<path d="M1000 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.32"/>
+<path d="M1034 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.346"/>
+<path d="M1034 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.346"/>
+<path d="M1068 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="#F0FF41" opacity="0.7"/>
+<path d="M1068 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="#F0FF41" opacity="0.7"/>
+<path d="M1102 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.398"/>
+<path d="M1102 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.398"/>
+<path d="M1136 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.424"/>
+<path d="M1136 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.424"/>
+<path d="M1170 16.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.45"/>
+<path d="M1170 234.5q.7 3.8 4.5 4.5q-3.8.7-4.5 4.5q-.7-3.8-4.5-4.5q3.8-.7 4.5-4.5z" fill="url(#accent)" opacity="0.45"/>
+<rect x="640" y="40" width="560" height="1" fill="url(#accent)" opacity="0.25"/>
+<rect x="640" y="219" width="560" height="1" fill="url(#accent)" opacity="0.25"/>
+<g transform="translate(915 32) scale(0.98)">
+<g mask="url(#cut)">
+<rect x="34" y="34" width="96" height="96" rx="20" fill="url(#accent)" opacity="0.35"/>
+<rect x="52" y="52" width="96" height="96" rx="20" fill="url(#accent)" opacity="0.6"/>
+<rect x="70" y="70" width="96" height="96" rx="20" fill="url(#accent)"/>
+</g>
+<circle cx="166" cy="70" r="11.5" fill="#F0FF41"/>
+</g>
+</g>
+<rect x="0.5" y="0.5" width="1199" height="259" rx="24" fill="none" stroke="#252A3A"/>
+<text x="64" y="78" font-family="'SF Mono', SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" letter-spacing="2.34" fill="#8CF5C2">COMFYUI EXTENSION · COMFYUI-BATCH-RUN</text>
+<rect x="64" y="94" width="40" height="2" fill="url(#accent)"/>
+<text x="62" y="158" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" font-weight="bold" letter-spacing="-1.6" fill="url(#accent)">Batch Run</text>
+<text x="64" y="200" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" letter-spacing="0.1" fill="#8C93A8">One workflow, many jobs, 10 at a time, inside ComfyUI.</text>
+</svg>

@@ -1,0 +1,47 @@
+[project]
+name = "batch-run"
+version = "0.1.0"
+description = "Run one ComfyUI workflow many times, each job with its own inputs, 10 at a time."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
+authors = [{ name = "Stefan Ionescu" }]
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "aiohttp>=3.12,<4",
+    "import-linter==2.15",
+]
+
+[tool.deptry]
+ignore_notebooks = true
+# ComfyUI supplies these modules. mise run deps puts the ComfyUI install on the project path, so deptry finds them there.
+per_rule_ignores.DEP003 = [
+    "aiohttp",
+    "comfy",
+    "comfy_api",
+    "comfy_api_nodes",
+    "comfy_execution",
+    "folder_paths",
+    "server",
+]
+per_rule_ignores.DEP004 = ["aiohttp"]
+known_first_party = ["src"]
+
+[tool.comfy]
+DisplayName = "Batch Run"
+Icon = "https://raw.githubusercontent.com/stefanionescu/comfyui-batch-run/main/docs/images/brand/logo.png"
+requires-comfyui = ">=0.37.2"
+
+[tool.importlinter]
+root_packages = ["src"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Only the ComfyUI boundary imports ComfyUI's modules"
+type = "forbidden"
+allow_indirect_imports = true
+source_modules = ["src.config", "src.state", "src.jobs", "src.command"]
+forbidden_modules = ["comfy", "comfy_api", "comfy_api_nodes", "comfy_execution", "folder_paths", "server"]

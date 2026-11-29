@@ -1,0 +1,30 @@
+# Browser source. The built bundle ships.
+/web/scripts/
+
+# Development tools and instructions
+/.mise/
+/.gspot/
+/gspot.toml
+/AGENTS.md
+/scripts/
+
+# Development dependencies and configuration
+/package.json
+/bun.lock
+/bunfig.toml
+/tsconfig.json
+/uv.lock
+/mise.toml
+/.gitignore
+/.gitattributes
+/.comfyignore
+
+# Tool files that gspot writes from gspot.toml
+/.editorconfig
+/.markdownlint.jsonc
+/.prettierignore
+/.stylelintrc.yml
+/eslint.config.mjs
+/prettier.config.mjs
+/pyrightconfig.json
+/ruff.toml

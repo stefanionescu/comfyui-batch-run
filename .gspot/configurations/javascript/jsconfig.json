@@ -1,0 +1,59 @@
+{
+    "compilerOptions": {
+        "checkJs": true,
+        "strict": true,
+        "allowImportingTsExtensions": true,
+        "maxNodeModuleJsDepth": 0,
+        "jsx": "preserve",
+        "noImplicitAny": true
+    },
+    "include": [
+        "../../../**/*.js",
+        "../../../**/*.mjs",
+        "../../../**/*.cjs",
+        "../../../**/*.jsx"
+    ],
+    "extends": "../../../tsconfig.json",
+    "exclude": [
+        "../../../.gspot/**",
+        "../../../.gspot-copies/**",
+        "../../../.editorconfig",
+        "../../../.markdownlint.jsonc",
+        "../../../.prettierignore",
+        "../../../eslint.config.mjs",
+        "../../../prettier.config.mjs",
+        "../../../pyrightconfig.json",
+        "../../../ruff.toml",
+        "../../../web/extension.js",
+        "../../../**/node_modules/**",
+        "../../../**/bower_components/**",
+        "../../../**/.venv/**",
+        "../../../**/venv/**",
+        "../../../**/__pycache__/**",
+        "../../../**/.pytest_cache/**",
+        "../../../**/.ruff_cache/**",
+        "../../../**/.mypy_cache/**",
+        "../../../**/coverage/**",
+        "../../../**/.env",
+        "../../../**/.env.*",
+        "../../../**/.dev.vars",
+        "../../../**/.dev.vars.*",
+        "../../../**/bun.lock",
+        "../../../**/uv.lock",
+        "../../../**/*.py[cod]",
+        "../../../dist/**",
+        "../../../.cache/**",
+        "../../../**/.artifacts/**",
+        "../../../**/.import_linter_cache/**",
+        "../../../**/node.zip",
+        "../../../**/.mise.local.toml",
+        "../../../**/*.log",
+        "../../../**/.DS_Store",
+        "../../../**/eslint.config.mjs",
+        "../../../**/eslint.config.js",
+        "../../../**/eslint.config.cjs"
+    ],
+    "files": [
+        "../../../web/scripts/host.d.ts"
+    ]
+}

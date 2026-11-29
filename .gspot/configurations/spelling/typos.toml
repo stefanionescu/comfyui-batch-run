@@ -1,0 +1,58 @@
+[default]
+locale = "en"
+extend-ignore-re = ["\\b[0-9a-f]{7,40}\\b", "\\b[A-Za-z0-9+/]{40,}={0,2}\\b"]
+
+[default.extend-words]
+
+[files]
+extend-exclude = [
+  # Files that gspot generates
+  ".gspot/**",
+  ".gspot-copies/**",
+  ".editorconfig",
+  ".markdownlint.jsonc",
+  ".prettierignore",
+  "eslint.config.mjs",
+  "prettier.config.mjs",
+  "pyrightconfig.json",
+  "ruff.toml",
+  # Generator outputs
+  "web/extension.js",
+  "**/*.pbxproj",
+  "**/*.xcstrings",
+  "**/*.svg",
+  "**/*.min.js",
+  "**/*.min.css",
+  # Paths that configurations leave out
+  "**/node_modules/**",
+  "**/bower_components/**",
+  "**/.venv/**",
+  "**/venv/**",
+  "**/__pycache__/**",
+  "**/.pytest_cache/**",
+  "**/.ruff_cache/**",
+  "**/.mypy_cache/**",
+  "**/coverage/**",
+  "**/.env",
+  "**/.env.*",
+  "**/.dev.vars",
+  "**/.dev.vars.*",
+  # Lockfiles
+  "**/*.lock",
+  "**/bun.lockb",
+  "**/pnpm-lock.yaml",
+  "**/package-lock.json",
+  "**/npm-shrinkwrap.json",
+  "**/go.sum",
+  "**/Package.resolved",
+  # Paths that the tracked .gitignore files leave out
+  "**/*.py[cod]",
+  "dist/**",
+  ".cache/**",
+  "**/.artifacts/**",
+  "**/.import_linter_cache/**",
+  "**/node.zip",
+  "**/.mise.local.toml",
+  "**/*.log",
+  "**/.DS_Store",
+]

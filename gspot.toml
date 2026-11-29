@@ -1,0 +1,138 @@
+# gspot settings for this repository. Change them with gspot set, unset, add, remove, ignore, and unignore.
+
+level = "all"
+configurations = ["bash", "javascript", "licenses", "python", "typescript", "markdown"]
+
+[hooks]
+enabled = true
+
+[format]
+quotes = "single"
+
+[javascript]
+import_extension = "extensionless"
+entry_files = ["web/scripts/extension.ts"]
+
+[commits]
+scopes = ["jobs", "command", "routes", "frontend", "docs", "hooks", "quality", "root", "deps"]
+
+[python]
+externals = { value = ["comfy", "comfy_api", "comfy_api_nodes", "comfy_execution", "folder_paths", "nodes", "server"], reason = "ComfyUI supplies these modules in its application environment." }
+docstring_convention = "google"
+
+[[tools.eslint.override]]
+paths = ["web/scripts/**"]
+runtime = "browser"
+
+# The browser code in layers. Each rule lists exactly what its files may import, besides their own folder.
+[[import_rule]]
+name = "page"
+paths = ["web/scripts/batch.ts", "web/scripts/host.d.ts", "web/scripts/schema.ts", "web/scripts/text.ts"]
+can_import = []
+
+[[import_rule]]
+name = "extension"
+paths = ["web/scripts/extension.ts"]
+can_import = ["page"]
+
+# The Python packages in layers, the same way. config holds fixed values and imports nothing. state holds the
+# records. jobs checks and runs a batch. command is the terminal program and comfy is the boundary with ComfyUI, and
+# neither imports the other. entry is the package's own __init__.py files and batch.py.
+[[import_rule]]
+name = "config"
+paths = ["src/config/**"]
+can_import = []
+
+[[import_rule]]
+name = "state"
+paths = ["src/state/**"]
+can_import = ["config"]
+
+[[import_rule]]
+name = "jobs"
+paths = ["src/jobs/**"]
+can_import = ["config", "state"]
+
+[[import_rule]]
+name = "command"
+paths = ["src/command.py"]
+can_import = ["config", "state", "jobs"]
+
+[[import_rule]]
+name = "comfy"
+paths = ["src/comfy/**"]
+can_import = ["config", "state", "jobs"]
+
+# The build scripts check the bundle, and nothing in src/ imports them.
+[[import_rule]]
+name = "scripts"
+paths = ["scripts/**"]
+can_import = []
+
+[[import_rule]]
+name = "entry"
+paths = ["__init__.py", "src/__init__.py", "batch.py"]
+can_import = ["command", "comfy"]
+
+# Import rules skip modules that the host provides, so import-linter checks the one rule they cannot hold: only the
+# ComfyUI boundary imports ComfyUI's modules. The contract is in pyproject.toml.
+[[command_check]]
+id = "comfy-boundary"
+command = ["uv", "run", "--no-sync", "lint-imports"]
+paths = ["src/**", "pyproject.toml"]
+stage = "commit"
+summary = "Checks that only src/comfy imports ComfyUI's modules."
+help = "Move the import into src/comfy, and pass the value it gives to the other package."
+exit_codes = [1]
+output = { format = "regex", pattern = "^-\\s+(?<message>\\S+ -> \\S+) \\(l\\.(?<line>\\d+)\\)$" }
+
+# esbuild writes the shipped browser bundle from web/scripts, so the committed file must match a fresh build. The
+# script builds in the working tree, because a check copy holds only the staged files and misses unchanged sources.
+[[command_check]]
+id = "frontend-bundle"
+command = ["uv", "run", "--no-sync", "python", "-m", "scripts.frontend"]
+paths = ["web/scripts/**", "web/extension.js", "scripts/frontend.py", "package.json", "bun.lock"]
+stage = "commit"
+summary = "Checks that web/extension.js matches a fresh build of web/scripts."
+help = "Run bun run build, and commit the built file."
+exit_codes = [1]
+output = { format = "regex", pattern = "^(?<message>(Rebuild \\S+ with .+|esbuild failed\\.))$" }
+
+[[ignore]]
+check = "javascript/eslint"
+rule = "gspot/import-boundaries"
+paths = ["web/scripts/extension.ts"]
+reason = "ComfyUI serves ../../scripts/app.js and ../../scripts/api.js at runtime, and esbuild leaves them external."
+
+[[ignore]]
+check = "javascript/eslint"
+rule = "n/file-extension-in-import"
+paths = ["web/scripts/extension.ts"]
+reason = "ComfyUI serves ../../scripts/app.js and ../../scripts/api.js at runtime, and esbuild leaves them external."
+
+[[ignore]]
+check = "javascript/knip"
+rule = "unresolved"
+paths = ["web/scripts/extension.ts"]
+reason = "ComfyUI serves ../../scripts/app.js and ../../scripts/api.js at runtime, and esbuild leaves them external."
+
+[[ignore]]
+check = "python/ruff"
+rule = "TID252"
+reason = "ComfyUI imports this pack by its folder path, so only relative imports resolve."
+
+[[ignore]]
+check = "naming/paths"
+rule = "banned-word"
+paths = ["ADVANCED.md"]
+reason = "ADVANCED.md is the advanced guide of every pack in the family, the name its readers and the README link know."
+
+[[ignore]]
+check = "python/vulture"
+paths = ["__init__.py"]
+reason = "ComfyUI calls the extension's on_load and get_node_list by name."
+
+[[ignore]]
+check = "structure/trivial-functions"
+paths = ["__init__.py"]
+reason = "ComfyUI calls the extension's on_load, get_node_list, and comfy_entrypoint by name, so they cannot be inlined."
