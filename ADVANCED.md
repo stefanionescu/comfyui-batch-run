@@ -38,13 +38,9 @@ not list when the batch sends the job, and the job ends as `rejected`.
 ## All or nothing
 
 By default a job that fails ends alone, and the batch goes on. With
-`"allOrNothing": true`, the batch sends no group after one in which a job did not
-end as `done`. Each job left ends as `not sent`, and the lines of that group say
-why.
-
-The group that holds the failure runs to its end, because its jobs run side by
-side as one ComfyUI prompt. After an interrupted group, the batch sends no later
-group either way.
+`"allOrNothing": true`, the first job that fails stops the batch: every job
+still running ends as `interrupted`, and the lines of the batch say why. A job
+that ComfyUI refused stops the batch as its prompt starts.
 
 ## Run from a terminal
 
@@ -73,7 +69,7 @@ port of that ComfyUI in Comfy Desktop's port file, so start Comfy Desktop first.
 
     To send some jobs only, name them after the folder, such as `cat`.
 
-The command prints the endings of each group as the group ends. It exits with
+The command prints the endings of the jobs once they end. It exits with
 one of these codes:
 
 | Code  | When                                                   |
@@ -83,7 +79,7 @@ one of these codes:
 | `2`   | The command line is not valid.                         |
 | `130` | You stopped the command with Control+C.                |
 
-Control+C sends no later group. The group already sent runs on in ComfyUI.
+Control+C stops the command. The jobs already sent run on in ComfyUI.
 `python batch.py --help` lists the commands and the endings.
 
 ## What a batch writes
@@ -95,38 +91,37 @@ a dot, a hyphen, or an underscore becomes a hyphen. For `my batch.json`, the
 folder is `batches/my-batch-<start time>/`. The command writes into the folder
 that you pass.
 
-| File                | What it holds                                                                      |
-| ------------------- | ---------------------------------------------------------------------------------- |
-| `batch.json`        | The batch file.                                                                    |
-| `prompt.json`       | The prompt of the workflow: what the page's **Run** sends, or the export.          |
-| `<job>.prompt.json` | The prompt of one job, with the inputs it sets. The check writes it.               |
-| `events.jsonl`      | One line for each group: its jobs, the ID of its ComfyUI prompt, and how it ended. |
-| `results.json`      | How each job ended. The batch writes it again after each group.                    |
+| File                | What it holds                                                                    |
+| ------------------- | -------------------------------------------------------------------------------- |
+| `batch.json`        | The batch file.                                                                  |
+| `prompt.json`       | The prompt of the workflow: what the page's **Run** sends, or the export.        |
+| `<job>.prompt.json` | The prompt of one job, with the inputs it sets. The check writes it.             |
+| `events.jsonl`      | One line for each run: its jobs, the ID of its ComfyUI prompt, and how it ended. |
+| `results.json`      | How each job of the last run ended.                                              |
 
 Each job in `results.json` holds these fields:
 
-| Field      | What it holds                                                                                 |
-| ---------- | --------------------------------------------------------------------------------------------- |
-| `ending`   | How the job ended, as [How each job ends](#how-each-job-ends) lists.                          |
-| `saved`    | Each file that the job saved, by its path in ComfyUI's output folder.                         |
-| `warnings` | The warnings of each node of the job that logged any.                                         |
-| `stopped`  | The node and the message of each failure that a node of the job logged.                       |
-| `rejected` | ComfyUI's reason for each node of the job that it refused, or for a group it did not queue.   |
-| `error`    | The node and the message of the job's last error event, or of the error that ended its group. |
+| Field      | What it holds                                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------------- |
+| `ending`   | How the job ended, as [How each job ends](#how-each-job-ends) lists.                           |
+| `saved`    | Each file that the job saved, by its path in ComfyUI's output folder.                          |
+| `warnings` | The warnings of each node of the job that logged any.                                          |
+| `stopped`  | The node and the message of each failure that a node of the job logged.                        |
+| `rejected` | ComfyUI's reason for each node of the job that it refused, or for a prompt it did not queue.   |
+| `error`    | The node and the message of the job's last error event, or of the error that ended the prompt. |
 
 ## How each job ends
 
 A job ends as the first of these that holds.
 
-| Ending        | What happened                                                                                  |
-| ------------- | ---------------------------------------------------------------------------------------------- |
-| `rejected`    | ComfyUI refused an input of the job, or queued no group.                                       |
-| `stopped`     | A node of the job logged a failure.                                                            |
-| `error`       | ComfyUI sent an error event for a node of the job, or an error of another job ended the group. |
-| `done`        | The group ended, and none of the above holds for the job.                                      |
-| `interrupted` | The group was interrupted.                                                                     |
-| `unknown`     | ComfyUI closed the connection before the group ended.                                          |
-| `not sent`    | The batch sent no group that held the job.                                                     |
+| Ending        | What happened                                                                                   |
+| ------------- | ----------------------------------------------------------------------------------------------- |
+| `rejected`    | ComfyUI refused an input of the job, or queued no prompt.                                       |
+| `stopped`     | A node of the job logged a failure.                                                             |
+| `error`       | ComfyUI sent an error event for a node of the job, or an error of another job ended the prompt. |
+| `done`        | The prompt ended, and none of the above holds for the job.                                      |
+| `interrupted` | The prompt was interrupted.                                                                     |
+| `unknown`     | ComfyUI closed the connection before the prompt ended.                                          |
 
 ## Failed jobs
 
@@ -140,9 +135,9 @@ its longest, so a job that waits long in a queue still comes back.
 A batch reads only what ComfyUI gives: its answer to a prompt, its events, its
 history, and its log. A node ends its job in one of three ways:
 
-- A node that raises makes ComfyUI end its whole group.
+- A node that raises makes ComfyUI end the whole batch.
 - A node that blocks its outputs with a message makes ComfyUI send an error event
-  for each node below it, and the group goes on. Its job ends as `error`.
+  for each node below it, and the batch goes on. Its job ends as `error`.
 - A node that blocks its outputs with no message ends its job as `stopped` when
   it logs the line `Node <node ID> failed:` with its message on the lines after it.
 

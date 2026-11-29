@@ -53,7 +53,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Check or run one batch folder on the ComfyUI of Comfy Desktop, and print each group's lines.
+    """Check or run one batch folder on the ComfyUI of Comfy Desktop, and print the lines of its jobs.
 
     Args:
         argv: The arguments, or none for those of the command line.

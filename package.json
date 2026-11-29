@@ -1,6 +1,6 @@
 {
     "name": "comfyui-batch-run",
-    "description": "Run one ComfyUI workflow many times, each job with its own inputs, 10 at a time.",
+    "description": "ComfyUI extension to allow multiple jobs to run at the same time.",
     "private": true,
     "type": "module",
     "packageManager": "bun@1.4.3",

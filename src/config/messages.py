@@ -24,23 +24,19 @@ UNLISTED_OPTION = '{where} sets {path} to {value}, which it does not list: {opti
 NONE_PREPARED = 'Prepare the jobs in {folder} before running.'
 NOT_PREPARED = 'Prepare {jobs} in {folder} before running.'
 
-# The report of each group: a line for each job, the message of each of its stops, refusals and errors below it, and
-# why the run sends none of the jobs left.
+# The report of a batch: a line for each job, the message of each of its stops, refusals and errors below it, and why
+# the run stopped every job still running.
 JOB_LINE = '{name}: {ending}, {saved} saved'
-LEFT_INTERRUPTED = 'The group was interrupted, so the run sent no later group. These jobs end as not sent: {jobs}.'
-LEFT_FAILED = (
-    'A job of this group did not end done, and the batch runs all or nothing, so the run sent no later group. These '
-    'jobs end as not sent: {jobs}.'
-)
+STOPPED_ALL = 'A job did not end done, and the batch runs all or nothing, so the run stopped every job still running.'
 
 # The command's progress and its help.
 SENDING = 'Sending {jobs}.\n'
 PREPARED = 'Prepared {count} jobs in {folder}.\n'
-STOPPED = 'Stopped. A group already sent keeps running in ComfyUI.\n'
-COMMAND_SUMMARY = 'Run one ComfyUI workflow many times on Comfy Desktop, each job with its own inputs, 10 at a time.'
+STOPPED = 'Stopped. The jobs already sent keep running in ComfyUI.\n'
+COMMAND_SUMMARY = 'ComfyUI extension to allow multiple jobs to run at the same time.'
 PREPARE_HELP = 'Check every job of a batch folder, and write its prompt. Sends nothing.'
 PREPARE_FOLDER_HELP = 'The batch folder that holds batch.json and prompt.json.'
-RUN_HELP = 'Send the prepared jobs of a batch folder, 10 at a time.'
+RUN_HELP = 'Send the prepared jobs of a batch folder, all at the same time.'
 RUN_FOLDER_HELP = 'The batch folder that holds the prepared jobs.'
 JOBS_HELP = 'The jobs to send. Default: every prepared job.'
 COMMAND_HELP = """\
@@ -53,21 +49,20 @@ prompt.json, in the same folder, is the workflow saved with Export (API), with i
 them. A muted group stays out of every job.
 
 prepare checks every job against the nodes that ComfyUI lists, deletes the prompts of an earlier prepare, writes one
-<job name>.prompt.json per job, and sends nothing. run sends the prepared jobs in name order, 10 at a time. The jobs
-of a group run side by side as one ComfyUI prompt. After each group, run writes events.jsonl and results.json, and
-prints each job's ending. A job that fails ends alone, and the run goes on. With "allOrNothing": true, the run sends
-no group after one in which a job did not end done. The run sends no group after one that was interrupted.
+<job name>.prompt.json per job, and sends nothing. run sends every prepared job at the same time, side by side as one
+ComfyUI prompt. Once they end, run writes events.jsonl and results.json, and prints each job's ending. A job that
+fails ends alone, and the others go on. With "allOrNothing": true, the first job that fails makes run stop every job
+still running.
 
 Each job ends as the first of these that holds:
-  rejected   ComfyUI refused an input of the job, or queued no group.
+  rejected   ComfyUI refused an input of the job, or queued no prompt.
   stopped    A node of the job wrote the log line of a failure.
   error      ComfyUI sent an error event for a node of the job.
   done, error, interrupted or unknown
-             The ending of its group. unknown means that ComfyUI closed the connection first.
-  not sent   The run sent no group that held the job.
+             The ending of the prompt. unknown means that ComfyUI closed the connection first.
 
 Exit status: 0 when every job ends as done, 1 when a job ends otherwise or the folder failed, 2 on a usage error, 130
-when stopped. A group already sent keeps running in ComfyUI.
+when stopped. The jobs already sent keep running in ComfyUI.
 
 Example:
   python batch.py prepare ~/batches/scenes

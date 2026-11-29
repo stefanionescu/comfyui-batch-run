@@ -1,11 +1,11 @@
-# ![comfyui-batch-run: a ComfyUI extension that runs one workflow many times](docs/images/brand/banner.svg)
+# ![comfyui-batch-run: ComfyUI extension to allow multiple jobs to run at the same time](docs/images/brand/banner.svg)
 
 [![ComfyUI 0.37.2 or later](docs/images/badges/comfyui.svg)](#requirements)
 [![Frontend 1.52.7 or later](docs/images/badges/frontend.svg)](#requirements)
 [![Python 3.12 or later](docs/images/badges/python.svg)](#requirements)
 [![MIT license](docs/images/badges/license.svg)](LICENSE.md)
 
-Run one ComfyUI workflow many times, each job with its own inputs, 10 jobs at a time.
+ComfyUI extension to allow multiple jobs to run at the same time.
 
 ## Requirements
 
@@ -47,7 +47,7 @@ Restart ComfyUI and reload its window. A supported ComfyUI installation supplies
 3. Mute the groups that the jobs do not need. A muted group stays out of every
    job.
 4. Select **Batch** beside **Run**, and pick the batch file.
-5. Each group of up to 10 jobs shows its endings in a pop-up. `results.json` in
+5. The endings of the jobs show in a pop-up once they end. `results.json` in
    `batches/animals-<start time>/` of ComfyUI's output folder keeps them all.
 
 By default a job that fails ends alone, and the batch goes on. The
@@ -62,7 +62,7 @@ job ends.
 | A title matches no node, or several | Give that node a title of its own.           |
 | A job ends as `rejected`            | Read ComfyUI's reason in `results.json`.     |
 | The command finds no port file      | Start Comfy Desktop.                         |
-| The batch stops after one group     | Its batch file holds `"allOrNothing": true`. |
+| Jobs end as `interrupted`           | Its batch file holds `"allOrNothing": true`. |
 
 See the [advanced guide](ADVANCED.md#troubleshooting) for every message of the
 check.

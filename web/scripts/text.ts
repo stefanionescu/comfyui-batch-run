@@ -3,7 +3,7 @@ The texts that the Batch button and its pop-ups show.
 */
 export const TEXT = {
     label: 'Batch',
-    tooltip: 'Run the jobs of a batch file on this workflow, 10 at a time',
+    tooltip: 'Run the jobs of a batch file on this workflow, all at the same time',
     title: 'Batch',
 } as const;
 
@@ -27,7 +27,7 @@ Say that the batch started, and where its results go.
 @returns The text of the pop-up.
 */
 export function formatStarted(name: string, count: number, folder: string): string {
-    return `Batch ${name} started with ${String(count)} jobs, 10 at a time. Each group's endings show here, and results.json in ${folder} of the output folder keeps them.`;
+    return `Batch ${name} started with ${String(count)} jobs, all at the same time. Their endings show here once they end, and results.json in ${folder} of the output folder keeps them.`;
 }
 
 /**

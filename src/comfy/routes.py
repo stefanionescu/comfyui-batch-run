@@ -41,7 +41,7 @@ async def _start_batch(request: web.Request, *, worker: ThreadPoolExecutor) -> d
     The batch file comes as the text that the user saved, and batch.json keeps it as it is, in UTF-8 on every system.
     So the check reads it as the command reads its own, and stops on a key that it gives twice. The check reads
     ComfyUI's list of nodes from this same server, so it runs on a thread while the server answers. The worker thread
-    then runs the batch and sends each group's lines to the page that sent it. A failure of the run raises in the
+    then runs the batch and sends its lines to the page that sent it. A failure of the run raises in the
     worker, and asyncio writes it to ComfyUI's log, as nothing waits for the run.
 
     Args:

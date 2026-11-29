@@ -47,13 +47,13 @@ Do not edit the files that gspot writes. `gspot/generated-files` reports an edit
 
 ## This project
 
-This repository is a ComfyUI extension that runs one workflow many times, each job with its own inputs. Its Python code
+This repository is a ComfyUI extension to allow multiple jobs to run at the same time. Its Python code
 in `src/` runs inside ComfyUI and as the command `batch.py`, and its browser code in `web/scripts/` ships as the built
 `web/extension.js`.
 
 - After a change in `web/scripts/`, run `bun run build` and commit the built file.
 - A batch is a tool, not a node. The extension registers no node.
-- Every group holds 10 jobs, and a batch sends each job once.
+- A batch sends every job once, all at the same time, as one ComfyUI prompt.
 - The extension reads only what ComfyUI gives: its answer to a prompt, its events, its history, and its log. It names
   no other extension.
 - The type checker reads the ComfyUI install that `.mise.local.toml` names in `COMFYUI_PATH` and `COMFYUI_PYTHON`.

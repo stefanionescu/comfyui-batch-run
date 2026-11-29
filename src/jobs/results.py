@@ -1,4 +1,4 @@
-"""How each job of a group ended, read from ComfyUI's answer to the group, its events, its history, and its log."""
+"""How each job of a batch ended, read from ComfyUI's answer to its prompt, its events, its history, and its log."""
 
 from __future__ import annotations
 
@@ -14,10 +14,10 @@ if TYPE_CHECKING:
 def _read_logged(results: list[JobResult], text: str) -> None:
     """Add a log line to the job whose node wrote it: the warnings of a node, or its failures.
 
-    A line whose job number lies outside the group comes from another batch, and adds nothing.
+    A line whose job number lies outside the batch comes from another batch, and adds nothing.
 
     Args:
-        results: The results of the group's jobs, in the order of their numbers.
+        results: The results of the batch's jobs, in the order of their numbers.
         text: One line of ComfyUI's log, without its terminal colors.
 
     """
@@ -30,14 +30,14 @@ def _read_logged(results: list[JobResult], text: str) -> None:
 
 
 def _read_rejections(results: list[JobResult], answer: dict[str, Json]) -> None:
-    """Add ComfyUI's refusal to each job it concerns, from its answer to the group's prompt.
+    """Add ComfyUI's refusal to each job it concerns, from its answer to the batch's prompt.
 
-    A group that ComfyUI did not queue gives its error to every job. Each node that the input check refused gives its
+    A prompt that ComfyUI did not queue gives its error to every job. Each node that the input check refused gives its
     errors to the job of the node.
 
     Args:
-        results: The results of the group's jobs, in the order of their numbers.
-        answer: ComfyUI's answer to the group's prompt.
+        results: The results of the batch's jobs, in the order of their numbers.
+        answer: ComfyUI's answer to the batch's prompt.
 
     """
     if 'error' in answer:
@@ -48,13 +48,13 @@ def _read_rejections(results: list[JobResult], answer: dict[str, Json]) -> None:
 
 
 def _read_saved(results: list[JobResult], history: dict[str, Json]) -> None:
-    """Add each file that the group's history lists to the job whose node saved it in ComfyUI's output folder.
+    """Add each file that the prompt's history lists to the job whose node saved it in ComfyUI's output folder.
 
     A node lists its files by kind, such as images or videos, and the run takes every item of type output.
 
     Args:
-        results: The results of the group's jobs, in the order of their numbers.
-        history: ComfyUI's history of the group's prompt.
+        results: The results of the batch's jobs, in the order of their numbers.
+        history: ComfyUI's history of the batch's prompt.
 
     """
     for key, output in cast('dict[str, dict[str, Json]]', history.get('outputs', {})).items():
@@ -72,22 +72,21 @@ def collect_results(
     history: dict[str, Json],
     logged: list[str],
 ) -> list[JobResult]:
-    """Give each job of a group its result, by the number its node IDs start with.
+    """Give each job of a batch its result, by the number its node IDs start with.
 
     A job ends as the first of these that holds. A job that ComfyUI refused ends as rejected, with ComfyUI's reason,
-    and so does every job of a group that ComfyUI did not queue. A job whose log holds a failure of a node, its stop or
+    and so does every job of a prompt that ComfyUI did not queue. A job whose log holds a failure of a node, its stop or
     an item that the next Run makes again, ends as stopped, with its message. A job with a node that ComfyUI sent an
-    error event for ends as error, with that node and its message. Every other job ends as its group did, and a group
-    that an error ended gives each job the node and the message of that error, its last error event. The jobs that the
-    run did not send end as not sent, as a group with no answer, event, history or log line.
+    error event for ends as error, with that node and its message. Every other job ends as the prompt did, and a
+    prompt that an error ended gives each job the node and the message of that error, its last error event.
 
     Args:
-        names: The names of the group's jobs, in the order of their numbers.
-        answer: ComfyUI's answer to the group's prompt.
-        ending: How the group ended, or not sent for the jobs that the run did not send.
-        errors: Each error event of the group's prompt, in the order ComfyUI sent them.
-        history: ComfyUI's history of the group's prompt, which lists the files its nodes saved.
-        logged: The lines that ComfyUI's log gained while the group ran, without their terminal colors.
+        names: The names of the batch's jobs, in the order of their numbers.
+        answer: ComfyUI's answer to the batch's prompt.
+        ending: How the prompt ended.
+        errors: Each error event of the prompt, in the order ComfyUI sent them.
+        history: ComfyUI's history of the prompt, which lists the files its nodes saved.
+        logged: The lines that ComfyUI's log gained while the jobs ran, without their terminal colors.
 
     Returns:
         The result of each job, in the order of the names.

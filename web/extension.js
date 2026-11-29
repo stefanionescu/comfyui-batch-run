@@ -239,14 +239,14 @@ function parseErrorReply(text) {
 // web/scripts/text.ts
 var TEXT = {
   label: "Batch",
-  tooltip: "Run the jobs of a batch file on this workflow, 10 at a time",
+  tooltip: "Run the jobs of a batch file on this workflow, all at the same time",
   title: "Batch"
 };
 function formatNoJson(file, reason) {
   return `${file} is no JSON: ${reason}`;
 }
 function formatStarted(name, count, folder) {
-  return `Batch ${name} started with ${String(count)} jobs, 10 at a time. Each group's endings show here, and results.json in ${folder} of the output folder keeps them.`;
+  return `Batch ${name} started with ${String(count)} jobs, all at the same time. Their endings show here once they end, and results.json in ${folder} of the output folder keeps them.`;
 }
 function formatReply(status, text) {
   return `${String(status)}: ${text}`;

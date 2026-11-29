@@ -141,7 +141,7 @@ def read_batch(folder: Path) -> dict[str, Json]:
         raise BatchError(message)
     fields = cast('dict[str, Json]', batch) if isinstance(batch, dict) else {}
     jobs = fields.get('jobs')
-    # A batch of no job sends no group and writes no results.json, so it stops here. Each job is an object of node
+    # A batch of no job sends no prompt and writes no results.json, so it stops here. Each job is an object of node
     # titles, and each title an object of inputs.
     if not (
         isinstance(jobs, dict)

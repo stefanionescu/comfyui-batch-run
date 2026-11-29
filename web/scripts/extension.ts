@@ -18,7 +18,7 @@ app.registerExtension({
     ],
     setup: () => {
         api.addCustomEventListener('batch-run.report', (event) => {
-            // The run sends the lines of each group once the group ends.
+            // The run sends the lines of the batch once its jobs end.
             showText(app, (event.detail as { text: string }).text);
         });
     },
